@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { CommandPalette } from "@/components/command-palette";
 
 type Agent = {
   id: string;
@@ -110,16 +111,18 @@ export default function TerminalPage() {
   }, [agents]);
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-foreground p-4 sm:p-6 md:p-10">
-      <div className="mx-auto w-full max-w-[1100px]">
-        <Card className="border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden">
+    <>
+      <CommandPalette />
+      <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-foreground p-4 sm:p-6 md:p-10">
+        <div className="mx-auto w-full max-w-[1100px]">
+          <Card className="border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden">
           <CardContent className="p-0 flex flex-col h-[85vh]">
             {/* Window chrome */}
             <div className="px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center gap-2 flex-shrink-0">
               <div className="flex gap-2">
-                <span className="w-3 h-3 rounded-full bg-red-500" />
-                <span className="w-3 h-3 rounded-full bg-yellow-500" />
-                <span className="w-3 h-3 rounded-full bg-green-500" />
+                <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700" aria-hidden />
+                <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700" aria-hidden />
+                <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700" aria-hidden />
               </div>
             </div>
 
@@ -132,10 +135,7 @@ export default function TerminalPage() {
               <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400" suppressHydrationWarning>
                 @daviddoswell | {new Date().toDateString()} {new Date().toLocaleTimeString()}
               </div>
-              <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400 flex gap-4">
-                <span>⌘ + A Agent</span>
-                <span>⌘ + P Profit</span>
-                <span>⌘ + M Markets</span>
+              <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
                 <span>⌘ + H Help</span>
               </div>
             </div>
@@ -342,5 +342,6 @@ export default function TerminalPage() {
         </Card>
       </div>
     </div>
+    </>
   );
 }
