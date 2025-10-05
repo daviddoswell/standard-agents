@@ -1,5 +1,23 @@
 "use client";
 
+/**
+ * Command Palette - AI Copilot Interface
+ * 
+ * Current: Simple command list (Phase 0 mockup)
+ * Future (Phase 9): Hybrid interface (Raycast/Linear style)
+ * 
+ * Features to implement:
+ * - Quick actions (no AI): "start liquidity-provision" → direct execution
+ * - Natural language (AI): "why did agent-3 trade at 1:29?" → LLM query
+ * - Context-aware: ⌘+A opens filtered to "strategies", ⌘+P to "performance"
+ * - Inline results: Display tables, charts, formatted responses in palette
+ * - Confirmations: Structured UI for write operations (not just execute)
+ * - Intent detection: Frontend decides if query needs AI or can be handled directly
+ * 
+ * NOT a chatbot: Stateless interactions, no conversation history
+ * IS the copilot: All AI interactions happen through this interface
+ */
+
 import * as React from "react";
 import {
   Command,
@@ -51,8 +69,8 @@ const commands: CommandItem[] = [
   {
     id: "help",
     title: "help",
-    shortcut: "⌘ + H",
-    description: "open this command palette",
+    shortcut: "⌘ + K",
+    description: "open command palette",
     action: () => {},
   },
   {
@@ -111,7 +129,8 @@ export function CommandPalette() {
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === "h" && (e.metaKey || e.ctrlKey)) {
+      // ⌘+K (primary) or ⌘+H (help context)
+      if ((e.key === "k" || e.key === "h") && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((open) => !open);
       }

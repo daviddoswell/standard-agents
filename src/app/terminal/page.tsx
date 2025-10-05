@@ -136,7 +136,7 @@ export default function TerminalPage() {
                 @daviddoswell | {new Date().toDateString()} {new Date().toLocaleTimeString()}
               </div>
               <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
-                <span>⌘ + H Help</span>
+                <span>⌘ + K Command Palette</span>
               </div>
             </div>
 
