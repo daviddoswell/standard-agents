@@ -174,7 +174,7 @@ const glossaryTerms: GlossaryTerm[] = [
 
 export default function GlossaryPage() {
   return (
-    <div className="min-h-dvh bg-white dark:bg-neutral-900 text-foreground p-4 sm:p-6 md:p-10">
+    <div className="min-h-dvh bg-white dark:bg-neutral-900 text-foreground px-4 sm:px-6 md:px-10 pt-2 pb-4 sm:pb-6 md:pb-10">
       <div className="mx-auto w-full max-w-4xl">
         <Card className="border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 overflow-hidden">
           <CardContent className="p-0">
