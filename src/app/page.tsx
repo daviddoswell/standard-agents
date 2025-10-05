@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const lines = [
   "$ Standard Agents",
@@ -129,13 +130,13 @@ export default function Home() {
       <div className="mx-auto w-full max-w-4xl">
         <Card className="border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 overflow-hidden min-h-[70dvh]">
           <CardContent className="p-0">
-            <div className="px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center gap-2">
+            <div className="px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
               <div className="flex gap-2">
                 <span className="size-3 rounded-full bg-neutral-300 dark:bg-neutral-700" aria-hidden />
                 <span className="size-3 rounded-full bg-neutral-300 dark:bg-neutral-700" aria-hidden />
                 <span className="size-3 rounded-full bg-neutral-300 dark:bg-neutral-700" aria-hidden />
               </div>
-              {/* Header text removed as requested */}
+              <ThemeToggle />
             </div>
 
             <div className="p-4 sm:p-6 md:p-8">

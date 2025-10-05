@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { CommandPalette } from "@/components/command-palette";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type Strategy = {
   id: string;
@@ -135,8 +136,11 @@ export default function TerminalPage() {
               <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400" suppressHydrationWarning>
                 @daviddoswell | {new Date().toDateString()} {new Date().toLocaleTimeString()}
               </div>
-              <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
-                <span>⌘ + K Command Palette</span>
+              <div className="flex items-center gap-3">
+                <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                  <span>⌘ + K Command Palette</span>
+                </div>
+                <ThemeToggle />
               </div>
             </div>
 
