@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { NavMenu } from "@/components/nav-menu";
+import { PasswordGate } from "@/components/password-gate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,8 +50,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NavMenu />
-          {children}
+          <PasswordGate>
+            <NavMenu />
+            {children}
+          </PasswordGate>
         </ThemeProvider>
       </body>
     </html>
