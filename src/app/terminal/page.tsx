@@ -114,9 +114,9 @@ export default function TerminalPage() {
   return (
     <>
       <CommandPalette />
-      <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-foreground p-4 sm:p-6 md:p-10">
+      <div className="min-h-screen bg-white dark:bg-neutral-900 text-foreground p-4 sm:p-6 md:p-10">
         <div className="mx-auto w-full max-w-[1100px]">
-          <Card className="border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden">
+          <Card className="border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 overflow-hidden">
           <CardContent className="p-0 flex flex-col h-[85vh]">
             {/* Window chrome */}
             <div className="px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center gap-2 flex-shrink-0">
@@ -128,7 +128,7 @@ export default function TerminalPage() {
             </div>
 
             {/* Toolbar */}
-            <div className="px-4 py-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between flex-shrink-0">
+            <div className="px-4 py-2 flex items-center justify-between flex-shrink-0">
               <div className="inline-flex items-center gap-2 font-mono text-xs text-neutral-700 dark:text-neutral-300">
                 <span className="w-2 h-2 rounded-full bg-green-500"></span>
                 $ Standard Agents
@@ -334,7 +334,7 @@ export default function TerminalPage() {
             </div>
 
             {/* Status bar */}
-            <div className="px-4 py-2 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between flex-shrink-0">
+            <div className="px-4 py-2 flex items-center justify-between flex-shrink-0">
               <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 flex gap-4">
                 <span>Status: <span className="text-green-600">Connected</span></span>
                 <span>RPC Latency: 12ms</span>
