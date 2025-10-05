@@ -4,10 +4,10 @@ import * as React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { CommandPalette } from "@/components/command-palette";
 
-type Agent = {
+type Strategy = {
   id: string;
   name: string;
-  strategy: string;
+  type: string;
   pnl: number;
   status: "idle" | "scanning" | "trading";
 };
@@ -22,15 +22,15 @@ type Position = {
   pnl: number;
 };
 
-const initialAgents: Agent[] = [
-  { id: "a1", name: "agent-1", strategy: "Liquidity Provision", pnl: 0, status: "idle" },
-  { id: "a2", name: "agent-2", strategy: "Order Flow Momentum (VWAP/POV)", pnl: 0, status: "idle" },
-  { id: "a3", name: "agent-3", strategy: "Mean Reversion", pnl: 0, status: "idle" },
-  { id: "a4", name: "agent-4", strategy: "Breakout (Volatility Regime)", pnl: 0, status: "idle" },
-  { id: "a5", name: "agent-5", strategy: "News Fade", pnl: 0, status: "idle" },
-  { id: "a6", name: "agent-6", strategy: "Session Open Range", pnl: 0, status: "idle" },
-  { id: "a7", name: "agent-7", strategy: "Imbalance Fill (FVG)", pnl: 0, status: "idle" },
-  { id: "a8", name: "agent-8", strategy: "Liquidity Sweep", pnl: 0, status: "idle" },
+const initialStrategies: Strategy[] = [
+  { id: "alpha", name: "Alpha", type: "Liquidity Provision", pnl: 0, status: "idle" },
+  { id: "beta", name: "Beta", type: "Order Flow Momentum (VWAP/POV)", pnl: 0, status: "idle" },
+  { id: "gamma", name: "Gamma", type: "Mean Reversion", pnl: 0, status: "idle" },
+  { id: "delta", name: "Delta", type: "Breakout (Volatility Regime)", pnl: 0, status: "idle" },
+  { id: "epsilon", name: "Epsilon", type: "News Fade", pnl: 0, status: "idle" },
+  { id: "zeta", name: "Zeta", type: "Session Open Range", pnl: 0, status: "idle" },
+  { id: "eta", name: "Eta", type: "Imbalance Fill (FVG)", pnl: 0, status: "idle" },
+  { id: "theta", name: "Theta", type: "Liquidity Sweep", pnl: 0, status: "idle" },
 ];
 
 function formatDollars(value: number) {
@@ -38,7 +38,7 @@ function formatDollars(value: number) {
 }
 
 export default function TerminalPage() {
-  const [agents, setAgents] = React.useState<Agent[]>(initialAgents);
+  const [strategies, setStrategies] = React.useState<Strategy[]>(initialStrategies);
   const [logs, setLogs] = React.useState<LogEntry[]>([]);
   const [positions, setPositions] = React.useState<Position[]>([]);
   const [session, setSession] = React.useState({
@@ -68,11 +68,11 @@ export default function TerminalPage() {
   React.useEffect(() => {
     setSession((s) => ({ ...s, startedAt: Date.now() }));
     const interval = setInterval(() => {
-      setAgents((prev) =>
-        prev.map((a) => {
+      setStrategies((prev) =>
+        prev.map((s) => {
           const delta = (Math.random() - 0.5) * 20;
-          const statusPool: Agent["status"][] = ["idle", "scanning", "trading"];
-          return { ...a, pnl: a.pnl + delta, status: statusPool[Math.floor(Math.random() * statusPool.length)] };
+          const statusPool: Strategy["status"][] = ["idle", "scanning", "trading"];
+          return { ...s, pnl: s.pnl + delta, status: statusPool[Math.floor(Math.random() * statusPool.length)] };
         })
       );
 
@@ -81,10 +81,10 @@ export default function TerminalPage() {
       const side = Math.random() > 0.5 ? "BUY" : "SELL";
       const qty = [1, 2, 3, 5][Math.floor(Math.random() * 4)];
       const price = 5000 + Math.random() * 40 - 20;
-      const agent = agents[Math.floor(Math.random() * agents.length)].name;
+      const strategy = strategies[Math.floor(Math.random() * strategies.length)].name;
       const ts = new Date().toLocaleTimeString();
 
-      setLogs((prev) => [{ ts, msg: `${agent} ${side} ${qty} ${symbol} @ ${price.toFixed(2)}` }, ...prev].slice(0, 60));
+      setLogs((prev) => [{ ts, msg: `${strategy} ${side} ${qty} ${symbol} @ ${price.toFixed(2)}` }, ...prev].slice(0, 60));
       setSession((s) => ({
         ...s,
         totalTrades: s.totalTrades + 1,
@@ -108,7 +108,7 @@ export default function TerminalPage() {
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [agents]);
+  }, [strategies]);
 
   return (
     <>
@@ -143,20 +143,20 @@ export default function TerminalPage() {
             {/* Main scrollable area */}
             <div className="p-4 sm:p-6 flex-1 overflow-auto scrollbar-hide">
               <div className="flex flex-col gap-4">
-                {/* Agents strip */}
+                {/* Strategy strip */}
                 <div className="overflow-x-auto scrollbar-hide">
                   <div className="flex gap-3">
-                    {agents.map((a) => (
-                      <div key={a.id} className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 p-3 flex-shrink-0 w-64">
+                    {strategies.map((s) => (
+                      <div key={s.id} className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 p-3 flex-shrink-0 w-64">
                         <div className="flex items-center justify-between">
-                          <div className="font-mono text-sm text-neutral-800 dark:text-neutral-100">{a.name}</div>
-                          <span className={"w-2 h-2 rounded-full " + (a.status === "trading" ? "bg-green-500" : a.status === "scanning" ? "bg-yellow-500" : "bg-neutral-400")}></span>
+                          <div className="font-mono text-sm text-neutral-800 dark:text-neutral-100">{s.name}</div>
+                          <span className={"w-2 h-2 rounded-full " + (s.status === "trading" ? "bg-green-500" : s.status === "scanning" ? "bg-yellow-500" : "bg-neutral-400")}></span>
                         </div>
-                        <div className="font-mono text-xs text-neutral-600 dark:text-neutral-400 mt-1">{a.strategy}</div>
+                        <div className="font-mono text-xs text-neutral-600 dark:text-neutral-400 mt-1">{s.type}</div>
                         <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-500 mt-1">RR 1:2 • $50/tick</div>
                         <div className="font-mono text-xs mt-2 flex items-center gap-3">
-                          <span className={a.pnl >= 0 ? "text-green-600" : "text-red-600"}>{formatDollars(a.pnl)}</span>
-                          <span className="text-neutral-500 dark:text-neutral-400">{logs.filter((l) => l.msg.startsWith(a.name)).length} trades</span>
+                          <span className={s.pnl >= 0 ? "text-green-600" : "text-red-600"}>{formatDollars(s.pnl)}</span>
+                          <span className="text-neutral-500 dark:text-neutral-400">{logs.filter((l) => l.msg.startsWith(s.name)).length} trades</span>
                         </div>
                       </div>
                     ))}

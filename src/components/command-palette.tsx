@@ -7,12 +7,14 @@
  * Future (Phase 9): Hybrid interface (Raycast/Linear style)
  * 
  * Features to implement:
- * - Quick actions (no AI): "start liquidity-provision" → direct execution
- * - Natural language (AI): "why did agent-3 trade at 1:29?" → LLM query
+ * - Quick actions (no AI): "start Alpha" → direct execution
+ * - Natural language (AI): "why is Beta taking so many trades?" → LLM query
  * - Context-aware: ⌘+A opens filtered to "strategies", ⌘+P to "performance"
  * - Inline results: Display tables, charts, formatted responses in palette
  * - Confirmations: Structured UI for write operations (not just execute)
  * - Intent detection: Frontend decides if query needs AI or can be handled directly
+ * 
+ * Strategy names: Alpha, Beta, Gamma, Delta, Epsilon, Zeta, Eta, Theta
  * 
  * NOT a chatbot: Stateless interactions, no conversation history
  * IS the copilot: All AI interactions happen through this interface
@@ -39,11 +41,11 @@ type CommandItem = {
 
 const commands: CommandItem[] = [
   {
-    id: "agents",
-    title: "agents",
+    id: "strategies",
+    title: "strategies",
     shortcut: "⌘ + A",
-    description: "create, configure, and manage trading agents",
-    action: () => console.log("Navigate to agent management"),
+    description: "view and control strategy execution (Alpha, Beta, etc.)",
+    action: () => console.log("Navigate to strategy management"),
   },
   {
     id: "backtest",
@@ -112,7 +114,7 @@ const commands: CommandItem[] = [
     id: "start-stop",
     title: "trading",
     shortcut: "⌘ + S",
-    description: "start or stop all trading agents",
+    description: "start or stop all trading strategies",
     action: () => console.log("Toggle trading"),
   },
   {

@@ -192,7 +192,7 @@ One unified interface (think Raycast, Linear, GitHub) that handles:
 
 *Natural Language (AI):*
 ```
-⌘+K → "why did agent-3 take that trade at 1:29?"
+⌘+K → "why did Gamma take that trade at 1:29?"
 → [AI explains with full SMC context]
 ```
 
@@ -285,8 +285,8 @@ One unified interface (think Raycast, Linear, GitHub) that handles:
 **Capabilities:**
 
 1. **Understanding** (read-only queries)
-   - "Why did agent-3 take that trade at 1:29?"
-   - "Show win rate for pullback setups this week"
+   - "Why did Gamma take that trade at 1:29?"
+   - "Show win rate for Beta this week"
    - "What's my current risk exposure?"
 
 2. **Configuration** (write with confirmation)
@@ -316,7 +316,7 @@ User presses ⌘+K (or ⌘+A, ⌘+P, etc.)
     ↓
 Command Palette opens (with context filter)
     ↓
-User types: "why did agent-3 trade at 1:29?"
+User types: "why did Gamma trade at 1:29?"
     ↓
 Frontend detects: Natural language (needs AI)
     ↓
@@ -395,7 +395,7 @@ const tools: Anthropic.Tool[] = [
       properties: {
         strategy_id: { 
           type: "string", 
-          description: "Strategy that took the trade (e.g., 'agent-3')" 
+          description: "Strategy that took the trade (e.g., 'alpha', 'beta', 'gamma')" 
         },
         timestamp: {
           type: "string",
@@ -425,7 +425,7 @@ const tools: Anthropic.Tool[] = [
 
 **1. Understanding (Read-Only)**
 ```
-⌘+K → "why did agent-3 take that trade at 1:29:25?"
+⌘+K → "why did Gamma take that trade at 1:29:25?"
 → AI queries trade DB
 → Retrieves: HTF bias, setup (pullback to OB), trigger (CHoCH)
 → Explains in plain English
