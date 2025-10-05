@@ -427,6 +427,14 @@ User has several options:
 
 ### Command Palette Design
 
+**Keyboard Shortcuts:**
+- `⌘+K` - Open command palette (primary)
+- `⌘+S` - Open palette filtered to "strategies"
+- `⌘+P` - Open palette filtered to "performance"
+- `⌘+T` - Start or stop all trading strategies
+- `⌘+G` - Open glossary page
+- `⌘+H` - Open palette with help context
+
 **Appearance:**
 - Centered overlay (max-width 600px)
 - Dark backdrop (80% opacity)
@@ -497,6 +505,84 @@ RR 1:2 • $50/tick
 - Update in real-time (WebSocket)
 - Minimal, data-dense
 - Color coding for status (green/yellow/red)
+
+---
+
+## Navigation & Global UI
+
+### Top Navigation Menu
+
+**Design:**
+- Centered navigation bar across all pages
+- Clean, text-only design (no background boxes or borders)
+- Theme toggle positioned in top-right corner
+- Links: Home, Terminal, Documentation, Glossary, Subscription
+
+**Styling:**
+- Font: Monospace (matches terminal aesthetic)
+- Text color: `neutral-700` (light mode), `neutral-300` (dark mode)
+- Hover: Text darkens slightly, no background change
+- No active/inactive states - navigation blends seamlessly with page
+
+**Background Colors (App-Wide):**
+- **Main background**: White (light mode), `neutral-900` (dark mode)
+- **Terminal/Cards**: `neutral-50` (light mode), `neutral-950` (dark mode)
+- **Result**: Clean separation - terminal windows appear as gray cards on white background
+
+### Dark Mode
+
+**Implementation:**
+- Global theme toggle in navigation bar (sun/moon icon)
+- Uses `next-themes` for theme management
+- Persists across sessions (localStorage)
+- System preference detection on first visit
+- Smooth transitions between modes
+
+**Icon Behavior:**
+- Light mode: Shows sun icon ☀️
+- Dark mode: Shows moon icon 🌙
+- Icon represents current mode, not action
+
+### Glossary Page
+
+**Purpose:**
+- Reference guide for trading terminology
+- 40+ terms covering: Algorithmic Trading, SMC, Strategy Names, Risk Management, AI Copilot, Technical Terms
+
+**Design:**
+- Scrollable list (no scrollbar visible)
+- Alphabetical order (A-Z)
+- Simple term + definition format
+- No category headers or visual groupings
+- Accessible via ⌘+G from command palette
+
+**Example entries:**
+```
+Alpha
+Liquidity Provision strategy that captures spreads and provides market-making functionality.
+
+ATR
+Average True Range - measure of market volatility over a period, used for stop placement.
+```
+
+### Terminal Window Chrome
+
+**Window controls:**
+- Three dots in top-left (neutral color, non-functional decoration)
+- Matches macOS window style
+- No red/yellow/green colors
+
+**Toolbar:**
+- Green status dot + "$ Standard Agents"
+- User + timestamp
+- "⌘ + K Command Palette" hint
+- Theme toggle (sun/moon icon)
+- **No separator lines** - clean, minimal design
+
+**Status bar:**
+- Bottom of terminal
+- Shows: Connection status, RPC latency, Exchange
+- **No top border** - flows seamlessly with content
 
 ---
 
@@ -659,11 +745,16 @@ GET /api/strategies/gamma/performance?range=week
 
 ## Future Enhancements
 
-### Phase 1 (Current)
-- ✅ Autonomous strategy execution
-- ✅ Real-time terminal dashboard
-- ✅ Command palette with natural language
-- ✅ Basic explanation and control
+### Phase 1 (Current - In Progress)
+- ✅ Navigation menu (Home, Terminal, Docs, Glossary, Subscription)
+- ✅ Dark mode with theme persistence
+- ✅ Glossary with 40+ trading terms
+- ✅ Terminal dashboard mockup (Greek letter strategy names)
+- ✅ Command palette UI with keyboard shortcuts
+- ⏳ Autonomous strategy execution (backend)
+- ⏳ Real-time WebSocket updates
+- ⏳ AI Copilot integration
+- ⏳ Basic explanation and control
 
 ### Phase 2 (6-12 months)
 - Strategy performance comparison tools
@@ -685,7 +776,8 @@ GET /api/strategies/gamma/performance?range=week
 
 ---
 
-*Last Updated: October 5, 2025*  
-*Status: Phase 0 - Foundation*  
+*Last Updated: October 5, 2025 (3:46 PM)*  
+*Status: Phase 0 - Foundation (UI Implementation)*  
+*Recent Updates: Navigation menu, dark mode, glossary page, color scheme finalization*  
 *Next: Formalize this design in mockups and prototypes*
 
