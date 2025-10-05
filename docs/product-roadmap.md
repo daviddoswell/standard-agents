@@ -175,9 +175,10 @@ One unified interface (think Raycast, Linear, GitHub) that handles:
 
 **Shortcuts:**
 - `⌘+K` Main command palette (general context)
-- `⌘+A` Palette pre-filtered to "strategies" context
+- `⌘+S` Palette pre-filtered to "strategies" context
 - `⌘+P` Palette pre-filtered to "performance" context
 - `⌘+M` Palette pre-filtered to "markets" context
+- `⌘+T` Start or stop all trading strategies
 - `⌘+E` Palette pre-filtered to "configuration" context
 - `⌘+H` Palette pre-filtered to "help" context
 
@@ -187,7 +188,7 @@ One unified interface (think Raycast, Linear, GitHub) that handles:
 
 *Quick Action (No AI):*
 ```
-⌘+A → "start liquidity-provision" → [Execute]
+⌘+S → "start liquidity-provision" → [Execute]
 ```
 
 *Natural Language (AI):*
@@ -312,7 +313,7 @@ One unified interface (think Raycast, Linear, GitHub) that handles:
 #### Command Palette Flow
 
 ```
-User presses ⌘+K (or ⌘+A, ⌘+P, etc.)
+User presses ⌘+K (or ⌘+S, ⌘+P, etc.)
     ↓
 Command Palette opens (with context filter)
     ↓
@@ -451,7 +452,7 @@ const tools: Anthropic.Tool[] = [
 
 **4. Emergency Control (Rare)**
 ```
-⌘+A → "stop all strategies, NFP in 5 minutes"
+⌘+K → "stop all strategies, NFP in 5 minutes"
 → Parses intent: halt all execution
 → Shows current: 3 open positions
 → Asks: "Close positions or leave running?"
@@ -700,7 +701,7 @@ const tools: Anthropic.Tool[] = [
 - [ ] Implement graceful degradation (palette still works if AI down)
 
 **Integration:**
-- [ ] Wire palette to all keyboard shortcuts (⌘+K, ⌘+A, ⌘+P, etc.)
+- [ ] Wire palette to all keyboard shortcuts (⌘+K, ⌘+S, ⌘+P, ⌘+T, etc.)
 - [ ] Build "Explain this trade" link on log entries → opens palette
 - [ ] Test all tools end-to-end
 - [ ] Optimize palette performance (sub-50ms quick actions)

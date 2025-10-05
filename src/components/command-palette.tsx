@@ -41,13 +41,6 @@ type CommandItem = {
 
 const commands: CommandItem[] = [
   {
-    id: "strategies",
-    title: "strategies",
-    shortcut: "⌘ + A",
-    description: "view and control strategy execution (Alpha, Beta, etc.)",
-    action: () => console.log("Navigate to strategy management"),
-  },
-  {
     id: "backtest",
     title: "backtest",
     shortcut: "⌘ + B",
@@ -111,9 +104,16 @@ const commands: CommandItem[] = [
     action: () => console.log("Reset session"),
   },
   {
+    id: "strategies",
+    title: "strategies",
+    shortcut: "⌘ + S",
+    description: "view and control strategy execution (Alpha, Beta, etc.)",
+    action: () => console.log("Navigate to strategy management"),
+  },
+  {
     id: "start-stop",
     title: "trading",
-    shortcut: "⌘ + S",
+    shortcut: "⌘ + T",
     description: "start or stop all trading strategies",
     action: () => console.log("Toggle trading"),
   },
