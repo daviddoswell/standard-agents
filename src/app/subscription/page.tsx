@@ -18,8 +18,8 @@ export default function SubscriptionPage() {
             </div>
 
             <div className="p-4 sm:p-6 md:p-8">
-              <h1 className="font-mono text-base sm:text-lg text-neutral-800 dark:text-neutral-100 mb-4">Subscription</h1>
-              <p className="font-mono text-sm text-neutral-600 dark:text-neutral-400">
+              <h1 className="font-mono text-base sm:text-lg text-neutral-800 dark:text-neutral-100 mb-2">Subscription</h1>
+              <p className="font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-6">
                 Coming soon. Subscription plans and pricing will be available here.
               </p>
             </div>

@@ -138,14 +138,14 @@ export default function Home() {
             </div>
 
             <div className="p-4 sm:p-6 md:p-8">
-              <pre className="font-mono text-sm sm:text-[0.95rem] leading-6 md:leading-7 whitespace-pre-wrap text-left text-neutral-800 dark:text-neutral-100" role="region" aria-live="polite">
+              <pre className="font-mono text-xs leading-relaxed whitespace-pre-wrap text-left text-neutral-600 dark:text-neutral-400" role="region" aria-live="polite">
                 {typedIntro}
                 {getStartedIndex < 0 && (
                   <span ref={cursorRef} className="inline-block align-baseline translate-y-[0.15em] cursor-block" aria-hidden></span>
                 )}
               </pre>
               {getStartedIndex >= 0 && (
-                <pre className="mt-4 font-mono text-sm sm:text-[0.95rem] leading-6 md:leading-7 whitespace-pre-wrap text-left text-neutral-800 dark:text-neutral-100" role="region" aria-live="polite">
+                <pre className="mt-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-left text-neutral-600 dark:text-neutral-400" role="region" aria-live="polite">
                   {typedAfter}
                   <span ref={cursorRef} className="inline-block align-baseline translate-y-[0.15em] cursor-block" aria-hidden></span>
                 </pre>
@@ -157,13 +157,13 @@ export default function Home() {
                 <div className="mt-2 flex gap-4">
                   <Link
                     href="/docs"
-                    className="no-underline font-mono text-sm text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="no-underline font-mono text-sm text-neutral-800 dark:text-neutral-100 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     docs
                   </Link>
                   <Link
                     href="/glossary"
-                    className="no-underline font-mono text-sm text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="no-underline font-mono text-sm text-neutral-800 dark:text-neutral-100 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     glossary
                   </Link>
@@ -195,7 +195,7 @@ export default function Home() {
                 </form>
               )}
               {message && (
-                <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300" role="status" aria-live="polite">
+                <p className="mt-3 font-mono text-xs text-neutral-600 dark:text-neutral-400" role="status" aria-live="polite">
                   {message}
                 </p>
               )}

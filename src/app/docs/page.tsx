@@ -43,13 +43,16 @@ export default function DocsPage() {
             </div>
 
             <div className="p-4 sm:p-6 md:p-8">
-              <h1 className="font-mono text-base sm:text-lg text-neutral-800 dark:text-neutral-100 mb-6">Docs</h1>
+              <h1 className="font-mono text-base sm:text-lg text-neutral-800 dark:text-neutral-100 mb-2">Docs</h1>
+              <p className="font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-6">
+                Overview of key concepts and next steps
+              </p>
               <div className="space-y-6">
                 {sections.map((s) => (
                   <section key={s.title}>
-                    <h2 className="font-mono text-sm sm:text-base text-neutral-700 dark:text-neutral-300 mb-2">{s.title}</h2>
+                    <h2 className="font-mono text-sm text-neutral-800 dark:text-neutral-100 mb-2">{s.title}</h2>
                     {s.body.map((line) => (
-                      <p key={line} className="font-mono text-sm sm:text-[0.95rem] text-neutral-800 dark:text-neutral-100">
+                      <p key={line} className="font-mono text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                         {line}
                       </p>
                     ))}

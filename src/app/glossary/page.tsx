@@ -196,7 +196,7 @@ export default function GlossaryPage() {
                 <div className="space-y-4">
                   {glossaryTerms.map((item) => (
                     <div key={item.term}>
-                      <dt className="font-mono text-sm font-medium text-neutral-800 dark:text-neutral-100">
+                      <dt className="font-mono text-sm text-neutral-800 dark:text-neutral-100">
                         {item.term}
                       </dt>
                       <dd className="font-mono text-xs text-neutral-600 dark:text-neutral-400 mt-1 leading-relaxed">
