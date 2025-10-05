@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { CommandPalette } from "@/components/command-palette";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type Strategy = {
   id: string;
@@ -65,6 +65,8 @@ export default function TerminalPage() {
     { type: "Demand OB", price: 5012, touches: 1, fresh: true },
     { type: "Supply OB", price: 5048, touches: 2, fresh: false }
   ]);
+  const [bookSummary, setBookSummary] = React.useState<string | null>(null);
+  const [loadingSummary, setLoadingSummary] = React.useState(true);
 
   React.useEffect(() => {
     setSession((s) => ({ ...s, startedAt: Date.now() }));
@@ -111,6 +113,17 @@ export default function TerminalPage() {
     return () => clearInterval(interval);
   }, [strategies]);
 
+  // Simulate fetching SITREP (will be replaced with actual LLM call)
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setBookSummary(
+        "Market conditions are favorable with bullish HTF bias confirmed.\n\nCurrently 4 active positions across ES, NQ, CL, and GC with mixed directional exposure.\n\nBeta strategy showing strong performance with 73% win rate today.\n\nRisk utilization at 22% of daily budget with adequate room for additional setups.\n\nNext key evaluation at top of hour for liquidity-provision opportunities."
+      );
+      setLoadingSummary(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <CommandPalette />
@@ -128,7 +141,7 @@ export default function TerminalPage() {
             </div>
 
             {/* Toolbar */}
-            <div className="px-4 py-2 flex items-center justify-between flex-shrink-0">
+            <div className="p-4 flex items-center justify-between flex-shrink-0">
               <div className="inline-flex items-center gap-2 font-mono text-xs text-neutral-700 dark:text-neutral-300">
                 <span className="w-2 h-2 rounded-full bg-green-500"></span>
                 $ Standard Agents
@@ -136,11 +149,8 @@ export default function TerminalPage() {
               <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400" suppressHydrationWarning>
                 @daviddoswell | {new Date().toDateString()} {new Date().toLocaleTimeString()}
               </div>
-              <div className="flex items-center gap-3">
-                <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
-                  <span>⌘ + K Command Palette</span>
-                </div>
-                <ThemeToggle />
+              <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                <span>⌘ + K Command Palette</span>
               </div>
             </div>
 
@@ -328,13 +338,31 @@ export default function TerminalPage() {
                         )}
                       </div>
                     </div>
+
+                    {/* SITREP */}
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-mono text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400">SITREP</h3>
+                      <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 p-3">
+                        {loadingSummary ? (
+                          <div className="space-y-2">
+                            <Skeleton className="h-4 w-full" />
+                            <Skeleton className="h-4 w-full" />
+                            <Skeleton className="h-4 w-3/4" />
+                          </div>
+                        ) : (
+                          <p className="font-mono text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-pre-line">
+                            {bookSummary}
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </section>
                 </div>
               </div>
             </div>
 
             {/* Status bar */}
-            <div className="px-4 py-2 flex items-center justify-between flex-shrink-0">
+            <div className="px-4 py-3 flex items-center justify-between flex-shrink-0">
               <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 flex gap-4">
                 <span>Status: <span className="text-green-600">Connected</span></span>
                 <span>RPC Latency: 12ms</span>
