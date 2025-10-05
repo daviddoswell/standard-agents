@@ -62,6 +62,13 @@ const commands: CommandItem[] = [
     action: () => console.log("Navigate to docs"),
   },
   {
+    id: "glossary",
+    title: "glossary",
+    shortcut: "⌘ + G",
+    description: "view trading terminology and definitions",
+    action: () => window.location.href = "/glossary",
+  },
+  {
     id: "help",
     title: "help",
     shortcut: "⌘ + K",

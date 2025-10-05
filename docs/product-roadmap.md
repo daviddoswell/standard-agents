@@ -180,6 +180,7 @@ One unified interface (think Raycast, Linear, GitHub) that handles:
 - `⌘+M` Palette pre-filtered to "markets" context
 - `⌘+T` Start or stop all trading strategies
 - `⌘+E` Palette pre-filtered to "configuration" context
+- `⌘+G` Open glossary (trading terminology)
 - `⌘+H` Palette pre-filtered to "help" context
 
 **All shortcuts open the same palette** with different default contexts.

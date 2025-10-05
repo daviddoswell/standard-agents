@@ -142,7 +142,7 @@ interface StatusBarProps {
 - Shell sized once; inner panes flex/scroll; avoid vh inside panels
 - Use `min-h-0` on parents of scrollable children
 - Batch updates; debounce log; virtualize long lists if needed
-- Shortcuts: ⌘+S Strategies, ⌘+P Profit, ⌘+M Markets, ⌘+K Palette, ⌘+T Trading
+- Shortcuts: ⌘+K Palette, ⌘+S Strategies, ⌘+P Profit, ⌘+M Markets, ⌘+T Trading, ⌘+G Glossary
 
 ## 5) Theming
 - Implement tokens as CSS variables; swap sets for light/dark
