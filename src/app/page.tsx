@@ -10,17 +10,26 @@ import { Separator } from "@/components/ui/separator";
 const lines = [
   "$ Standard Agents",
   "",
-  "Algorithmic trading with natural language control.",
+  "Trade futures like a fund. Control it like ChatGPT.",
   "",
-  "Rule-based strategies execute trades automatically using Smart Money Concepts methodology.",
-  "Market structure detection, liquidity analysis, and multi-timeframe confluence—all deterministic.",
+  "Institutional strategies run 24/7 on your account, scanning higher timeframes",
+  "for high-probability setups and executing automatically.",
   "",
-  "The AI Copilot provides a natural language interface for control and explanation.",
-  "Ask questions, adjust configurations, and analyze performance without editing code.",
+  "No coding. No watching charts. No emotional override at 2am.",
   "",
-  "Strategies run autonomously. The copilot helps you understand and manage them.",
+  "Plain English command center:",
   "",
-  "Built for traders who want the reliability of algorithms with the usability of AI.",
+  '→ "Why did alpha-3 enter that position?"',
+  "",
+  '→ "Tighten stops across all strategies"',
+  "",
+  '→ "Performance on pullback trades this week?"',
+  "",
+  "The command palette is your AI control center. Questions become insights. Commands become actions.",
+  "",
+  "All the power of institutional trading. None of the black box.",
+  "",
+  "We automate the discipline. You keep the edge.",
   "",
   "Join the waitlist"
 ];
@@ -117,7 +126,7 @@ export default function Home() {
       if (!res.ok || !data?.ok) {
         throw new Error(data?.error || "Failed to join waitlist");
       }
-      setMessage("You're on the waitlist — thanks!");
+      setMessage("You're on the waitlist — talk soon!");
       setEmail("");
     } catch {
       setMessage("Something went wrong. Please try again.");
