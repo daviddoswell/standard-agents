@@ -24,11 +24,11 @@ const lines = [
   "",
   '→ "Which order blocks got tapped before filling?"',
   "",
-  "The command palette is your AI control center. Questions become insights. Commands become actions.",
+  "The command palette is your AI control center. Natural language in, system commands out.",
   "",
   "All the power of algorithmic trading. None of the black box.",
   "",
-  "We automate the discipline. You keep your edge.",
+  "We'll automate the discipline. You keep your edge.",
   "",
   "Join the waitlist"
 ];
