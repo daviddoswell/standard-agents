@@ -8,8 +8,6 @@ import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 
 const lines = [
-  "$ Standard Agents",
-  "",
   "Trade futures like a fund. Control it like ChatGPT.",
   "",
   "Institutional strategies run 24/7 on your account—scanning market structure, identifying high-probability setups, and executing automatically.",
@@ -148,6 +146,7 @@ export default function Home() {
             </div>
 
             <div className="p-4 sm:p-6 md:p-8">
+              <h1 className="font-mono text-base sm:text-lg text-neutral-800 dark:text-neutral-100 mb-6">$ Standard Agents</h1>
               <pre className="font-mono text-xs leading-relaxed whitespace-pre-wrap text-left text-neutral-600 dark:text-neutral-400" role="region" aria-live="polite">
                 {typedIntro}
                 {getStartedIndex < 0 && (

@@ -68,11 +68,11 @@ const commands: CommandItem[] = [
     description: "view trading terminology and definitions",
     action: () => window.location.href = "/glossary",
   },
-  {
-    id: "help",
-    title: "help",
-    shortcut: "⌘ + K",
-    description: "open command palette",
+    {
+      id: "help",
+      title: "help",
+      shortcut: "⌘ + H",
+      description: "contact developer for assistance",
     action: () => {},
   },
   {
